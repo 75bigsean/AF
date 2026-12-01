@@ -1,48 +1,90 @@
 <?php
+if (!defined('CHAMADOS_APP')) {
+    http_response_code(404);
+    exit;
+}
+
 /** @var array{id:int, nome:string, email:string, perfil:string} $user */
-/** @var bool $adminPanel */
+/** @var list<array<string, mixed>> $tickets */
+/** @var array{pendente:int, em_atendimento:int, resolvido:int, total:int} $counts */
 ?>
 <section class="card hero">
-    <p class="eyebrow"><?= $adminPanel ? 'Administração' : 'Área do funcionário' ?></p>
+    <p class="eyebrow">Área do funcionário</p>
     <h1>Olá, <?= e($user['nome']) ?>.</h1>
     <p class="muted">
         Sessão autenticada como <strong><?= e($user['perfil']) ?></strong>
         (<?= e($user['email']) ?>).
     </p>
-    <p class="muted">
-        <?= $adminPanel
-            ? 'Este é o ponto de partida do painel administrativo.'
-            : 'Este é o ponto de partida do painel do funcionário.' ?>
-        Os chamados entram no próximo incremento do backlog.
+    <p>
+        <a class="button" href="<?= e(url('tickets.new')) ?>">Abrir novo chamado</a>
     </p>
 </section>
 
-<div class="cards-grid">
-    <?php if ($adminPanel): ?>
-        <article class="card">
-            <p class="eyebrow">Próximo passo</p>
-            <h2>Todos os chamados</h2>
-            <p class="muted">Listagem global, identificação do autor, contadores por status e ações de atendimento.</p>
-            <span class="tag">Em construção</span>
-        </article>
-        <article class="card">
-            <p class="eyebrow">Controle de acesso</p>
-            <h2>Área protegida</h2>
-            <p class="muted">Esta rota exige perfil <code>admin</code> verificado no servidor. Um funcionário recebe 403.</p>
-            <span class="tag tag-ok">Guard ativo</span>
-        </article>
+<section class="stats-grid" aria-label="Contadores dos meus chamados">
+    <article class="stat-card">
+        <span class="stat-label">Pendentes</span>
+        <strong class="stat-value"><?= e((string) $counts['pendente']) ?></strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Em atendimento</span>
+        <strong class="stat-value"><?= e((string) $counts['em_atendimento']) ?></strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Resolvidos</span>
+        <strong class="stat-value"><?= e((string) $counts['resolvido']) ?></strong>
+    </article>
+    <article class="stat-card stat-total">
+        <span class="stat-label">Total</span>
+        <strong class="stat-value"><?= e((string) $counts['total']) ?></strong>
+    </article>
+</section>
+
+<section class="card">
+    <div class="section-head">
+        <h2>Meus chamados</h2>
+        <span class="tag"><?= e((string) $counts['total']) ?> no total</span>
+    </div>
+
+    <?php if ($tickets === []): ?>
+        <p class="muted">Você ainda não abriu nenhum chamado.</p>
     <?php else: ?>
-        <article class="card">
-            <p class="eyebrow">Próximo passo</p>
-            <h2>Abrir chamado</h2>
-            <p class="muted">Formulário com título, descrição, categoria e prioridade, sempre criado como pendente.</p>
-            <span class="tag">Em construção</span>
-        </article>
-        <article class="card">
-            <p class="eyebrow">Acompanhamento</p>
-            <h2>Meus chamados</h2>
-            <p class="muted">Lista restrita aos chamados do próprio usuário, com contadores por status.</p>
-            <span class="tag">Em construção</span>
-        </article>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Título</th>
+                    <th>Categoria</th>
+                    <th>Prioridade</th>
+                    <th>Status</th>
+                    <th>Atualizado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($tickets as $ticket): ?>
+                    <tr>
+                        <td><?= e((string) $ticket['id']) ?></td>
+                        <td>
+                            <a href="<?= e(url('tickets.show', ['id' => (int) $ticket['id']])) ?>">
+                                <?= e((string) $ticket['titulo']) ?>
+                            </a>
+                        </td>
+                        <td><?= e(ticket_category_label((string) $ticket['categoria'])) ?></td>
+                        <td>
+                            <span class="pill <?= e(ticket_priority_class((string) $ticket['prioridade'])) ?>">
+                                <?= e(ticket_priority_label((string) $ticket['prioridade'])) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <span class="pill <?= e(ticket_status_class((string) $ticket['status'])) ?>">
+                                <?= e(ticket_status_label((string) $ticket['status'])) ?>
+                            </span>
+                        </td>
+                        <td class="nowrap"><?= e(format_datetime((string) $ticket['updated_at'])) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
     <?php endif; ?>
-</div>
+</section>

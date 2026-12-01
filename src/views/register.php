@@ -1,4 +1,9 @@
 <?php
+if (!defined('CHAMADOS_APP')) {
+    http_response_code(404);
+    exit;
+}
+
 /** @var array<string, string> $errors */
 /** @var array<string, string> $old */
 ?>
@@ -39,7 +44,7 @@
             <label for="senha">Senha</label>
             <input id="senha" name="senha" type="password" minlength="8" maxlength="72" required
                    autocomplete="new-password">
-            <p class="hint">Entre 8 e 72 caracteres.</p>
+            <p class="hint">Entre 8 e 72 caracteres, com pelo menos uma letra e um número.</p>
             <?php if ($msg = field_error($errors, 'senha')): ?>
                 <p class="field-error"><?= e($msg) ?></p>
             <?php endif; ?>

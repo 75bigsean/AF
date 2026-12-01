@@ -1,7 +1,15 @@
 <?php
+if (!defined('CHAMADOS_APP')) {
+    http_response_code(404);
+    exit;
+}
+
 /** @var string $view */
 $current = current_user();
 $flashes = consume_flashes();
+$homeRoute = $current !== null
+    ? (($current['perfil'] ?? '') === 'admin' ? 'admin.dashboard' : 'dashboard')
+    : 'login';
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -15,7 +23,7 @@ $flashes = consume_flashes();
 <body>
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="<?= e(url(is_logged_in() ? 'dashboard' : 'login')) ?>">
+        <a class="brand" href="<?= e(url($homeRoute)) ?>">
             <span class="brand-mark" aria-hidden="true">C</span>
             Chamados
         </a>
@@ -28,7 +36,10 @@ $flashes = consume_flashes();
                         <?= e($current['perfil'] ?? '') ?>
                     </span>
                 </span>
-                <a class="nav-link" href="<?= e(url('dashboard')) ?>">Painel</a>
+                <a class="nav-link" href="<?= e(url($homeRoute)) ?>">
+                    <?= ($current['perfil'] ?? '') === 'admin' ? 'Administração' : 'Meus chamados' ?>
+                </a>
+                <a class="nav-link" href="<?= e(url('tickets.new')) ?>">Abrir chamado</a>
                 <form method="post" action="<?= e(url('logout')) ?>" class="inline-form">
                     <?= csrf_field() ?>
                     <button type="submit" class="link-button">Sair</button>

@@ -259,7 +259,9 @@ label {
     font-weight: 600;
 }
 
-input {
+input,
+select,
+textarea {
     width: 100%;
     border: 1px solid #c7d0db;
     border-radius: 10px;
@@ -269,7 +271,14 @@ input {
     color: var(--text);
 }
 
-input:focus {
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
     outline: 3px solid rgba(29, 78, 216, 0.18);
     border-color: var(--brand);
 }
@@ -335,6 +344,228 @@ input:focus {
 
 .footer-inner {
     padding: 1rem 0;
+}
+
+/* Contadores e listas ----------------------------------------------------- */
+.stats-grid {
+    display: grid;
+    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    margin-bottom: 1.25rem;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    display: grid;
+    gap: 0.2rem;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1.7rem;
+    line-height: 1.1;
+}
+
+.stat-total {
+    border-left: 4px solid var(--brand);
+}
+
+.section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+.data-table th,
+.data-table td {
+    border-bottom: 1px solid var(--line);
+    padding: 0.65rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table th {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.small {
+    font-size: 0.82rem;
+}
+
+.pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.12rem 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pendente {
+    background: #fff7e6;
+    color: #93370d;
+}
+
+.status-atendimento {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.status-resolvido {
+    background: var(--ok-bg);
+    color: var(--ok);
+}
+
+.priority-baixa {
+    background: #eef2f7;
+    color: var(--muted);
+}
+
+.priority-media {
+    background: #fff7e6;
+    color: #93370d;
+}
+
+.priority-alta {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+/* Detalhe do chamado ------------------------------------------------------ */
+.ticket-hero {
+    border-left-color: var(--brand);
+}
+
+.ticket-badges {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+}
+
+.meta-grid dt {
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.meta-grid dd {
+    margin: 0.1rem 0 0;
+}
+
+.prose {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.card + .card {
+    margin-top: 1rem;
+}
+
+/* Formulários adicionais -------------------------------------------------- */
+.field-row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.button-secondary {
+    background: #e8edf5;
+    color: var(--text);
+}
+
+.button-secondary:hover {
+    background: #dbe3ee;
+}
+
+.button-danger {
+    background: var(--danger);
+}
+
+.button-danger:hover {
+    background: #8f1c13;
+}
+
+.button-small {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+.inline-actions {
+    display: flex;
+    gap: 0.6rem;
+    align-items: end;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+
+.inline-actions label {
+    display: block;
+}
+
+.inline-actions select {
+    width: auto;
+    min-width: 180px;
+}
+
+.danger-zone {
+    border-top: 1px solid var(--line);
+    margin-top: 1rem;
+    padding-top: 1rem;
 }
 
 @media (max-width: 520px) {

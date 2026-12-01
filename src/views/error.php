@@ -1,10 +1,17 @@
 <?php
+if (!defined('CHAMADOS_APP')) {
+    http_response_code(404);
+    exit;
+}
+
 /** @var int $status */
 /** @var string $message */
 $title = match ($status) {
     403 => 'Acesso negado',
     404 => 'Página não encontrada',
     405 => 'Método não permitido',
+    422 => 'Dados inválidos',
+    429 => 'Muitas tentativas',
     default => 'Algo deu errado',
 };
 ?>

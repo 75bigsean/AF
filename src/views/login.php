@@ -1,7 +1,13 @@
 <?php
+if (!defined('CHAMADOS_APP')) {
+    http_response_code(404);
+    exit;
+}
+
 /** @var array<string, string> $errors */
 /** @var array<string, string> $old */
 $bye = isset($_GET['bye']);
+$expired = isset($_GET['expired']);
 ?>
 <section class="auth-card card">
     <p class="eyebrow">Área restrita</p>
@@ -10,6 +16,12 @@ $bye = isset($_GET['bye']);
 
     <?php if ($bye): ?>
         <div class="alert alert-success" role="status">Sessão encerrada com sucesso.</div>
+    <?php endif; ?>
+
+    <?php if ($expired): ?>
+        <div class="alert alert-info" role="status">
+            Sua sessão expirou ou foi revogada. Entre novamente.
+        </div>
     <?php endif; ?>
 
     <?php if ($msg = field_error($errors, 'geral')): ?>
