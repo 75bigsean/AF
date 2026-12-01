@@ -316,3 +316,22 @@ Justificativas curtas: `VARCHAR(255)` para hash acomoda bcrypt/argon2id; ENUM ga
 - **TESTES.md:** os 12 testes com data, passos, resultado esperado/obtido e status.
 - **PROMPTS.md:** prompts de planejamento, modelagem, implementação incremental e auditoria, com ajustes feitos.
 - **Git:** commits por incremento (base, banco, auth, CRUD, admin, hardening, docs).
+
+---
+
+## 12. Atualização pós-execução (estado final)
+
+O planejamento foi executado com os seguintes desvios conscientes:
+
+- **Segurança antecipada:** itens antes classificados como "Could"
+  (rate limiting, timeout de sessão, auditoria) foram implementados porque a
+  auditoria os tratou como necessários para fechar os RS.
+- **Revogação de sessão:** incluídas as colunas `ativo` e `session_version`,
+  com revalidação no banco a cada requisição.
+- **E-mail:** `VARCHAR(254)` (limite prático da RFC 5321), e não 150.
+- **Usuário de banco:** `chamados_app` com apenas DML; a aplicação recusa
+  conectar como `root`.
+- **Testes:** 50 verificações registradas em `TESTES.md` (além dos 12 cenários
+  de auditoria do enunciado), com banco restaurado ao seed ao final.
+- **Escopo não implementado:** filtros/paginação (B13), edição de conteúdo pelo
+  admin, anexos e notificações permanecem fora do MVP.
