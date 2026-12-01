@@ -27,6 +27,13 @@ function csrf_verify(): void
     $expected = csrf_token();
 
     if (!is_string($sent) || $sent === '' || !hash_equals($expected, $sent)) {
+        $user = $_SESSION['user'] ?? null;
+        audit_log(
+            'csrf',
+            'failure',
+            is_array($user) ? (int) ($user['id'] ?? 0) ?: null : null,
+            is_array($user) ? ($user['email'] ?? null) : null
+        );
         render_error(403, 'Requisição inválida ou expirada. Recarregue a página e tente novamente.');
         exit;
     }

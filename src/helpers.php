@@ -37,6 +37,70 @@ function base_path(): string
     return $dir === '/' || $dir === '.' ? '' : rtrim($dir, '/');
 }
 
+/**
+ * Detecta HTTPS diretamente ou atrás de proxy TLS confiável.
+ */
+function is_https(): bool
+{
+    $https = $_SERVER['HTTPS'] ?? '';
+    if (is_string($https) && $https !== '' && strtolower($https) !== 'off') {
+        return true;
+    }
+
+    if (config('app', 'trust_proxy')) {
+        $proto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '';
+        if (is_string($proto) && $proto !== '') {
+            $first = strtolower(trim(explode(',', $proto)[0]));
+            return $first === 'https';
+        }
+    }
+
+    return false;
+}
+
+/**
+ * Restringe o método HTTP de uma rota. Rotas de leitura não aceitam POST
+ * (evita CSRF em handler que um dia passe a escrever).
+ *
+ * @param list<string> $allowed
+ */
+function require_method(array $allowed): void
+{
+    $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+    if (!in_array($method, $allowed, true)) {
+        render_error(405, 'Método não permitido.');
+        exit;
+    }
+}
+
+function format_datetime(?string $value): string
+{
+    if ($value === null || $value === '') {
+        return '—';
+    }
+
+    try {
+        return (new DateTimeImmutable($value))->format('d/m/Y H:i');
+    } catch (Throwable) {
+        return '—';
+    }
+}
+
+/**
+ * Lê um identificador inteiro positivo de GET/POST. Retorna 0 se inválido
+ * (a rota responde 404, sem tentar converter strings arbitrárias).
+ */
+function int_param(string $key, string $source = 'get'): int
+{
+    $raw = $source === 'post' ? ($_POST[$key] ?? '') : ($_GET[$key] ?? '');
+    if (!is_string($raw) || preg_match('/^\d{1,10}$/', $raw) !== 1) {
+        return 0;
+    }
+
+    $value = (int) $raw;
+    return $value > 0 ? $value : 0;
+}
+
 function url(string $route = 'dashboard', array $params = []): string
 {
     $query = http_build_query(['r' => $route] + $params);
