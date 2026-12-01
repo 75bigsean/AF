@@ -1,7 +1,14 @@
 # Configuração local com credenciais reais (se criada)
 src/config.local.php
+.env
+.env.*
+!.env.example
 
 # Logs e artefatos
 *.log
 .DS_Store
 Thumbs.db
+
+# Dependências/artefatos de execução
+/vendor/
+/.phpunit.cache/

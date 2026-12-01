@@ -1,0 +1,22 @@
+# Defesa extra para o caso de o DocumentRoot apontar para a raiz do projeto.
+# O correto é apontar o DocumentRoot para public/. Este arquivo só funciona
+# em Apache com AllowOverride habilitado; não substitui a configuração correta.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nunca sirva código-fonte, banco, documentação interna ou .git.
+    RewriteRule ^(?:src|database|\.git)(?:/|$) - [F,L,NC]
+</IfModule>
+
+<FilesMatch "\.(?:sql|md|log|ini|env|bak|old|sqlite|db)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

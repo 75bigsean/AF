@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Exemplo de configuração local.
+ *
+ * Copie para src/config.local.php (ignorado pelo Git) e ajuste os valores.
+ * Este arquivo é opcional: as variáveis de ambiente têm precedência sobre ele.
+ */
+return [
+    'app' => [
+        'debug'          => false,
+        'force_https'    => false,
+        'trust_proxy'    => false,
+        'canonical_host' => '',
+    ],
+    'db' => [
+        'host' => '127.0.0.1',
+        'port' => '3306',
+        'name' => 'chamados',
+        'user' => 'chamados_app',
+        'pass' => 'TROQUE_ESTA_SENHA',
+    ],
+];
